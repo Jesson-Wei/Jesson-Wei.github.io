@@ -16,6 +16,14 @@
         else if (m === 'pixel-dark') { d.setAttribute('data-style', 'pixel'); d.setAttribute('data-theme', 'dark'); }
       } catch (e) {}
     })();
+
+    // Retry the original PNG if a thumbnail fails to download or decode.
+    document.addEventListener('error', function (event) {
+      var image = event.target;
+      if (image.tagName !== 'IMG' || !image.matches('.pub-thumb picture img')) return;
+      var source = image.previousElementSibling;
+      if (source && image.currentSrc !== image.src) source.remove();
+    }, true);
   </script>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,7 +92,7 @@
             <span class="pixel-corner pc-bl" aria-hidden="true"></span>
             <span class="pixel-corner pc-br" aria-hidden="true"></span>
             <img src="images/personal_photo_visa.png" alt="Rongzhe Wei" class="avatar avatar-academic">
-            <img src="images/personal_photo_magic.png" alt="Rongzhe Wei" class="avatar avatar-pixel">
+            <img src="images/personal_photo_magic.png" alt="Rongzhe Wei" class="avatar avatar-pixel" loading="lazy">
             <div class="scanlines" aria-hidden="true"></div>
             <svg class="pixel-bot" viewBox="0 0 11 8" shape-rendering="crispEdges" aria-hidden="true">
               <rect x="2" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/>
@@ -339,7 +347,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2609.34442" target="_blank">
-            <img src="images/pub_thumbs/Making LLMs Truly Forget Deep Unlearning by Searching, Selecting, and Severing Knowledge Paths.png" alt="Deep Unlearning thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/deep-unlearning.webp">
+              <img src="images/pub_thumbs/Making LLMs Truly Forget Deep Unlearning by Searching, Selecting, and Severing Knowledge Paths.png" alt="Deep Unlearning thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">Making LLMs Truly Forget: Deep Unlearning by Searching, Selecting, and Severing Knowledge Paths</h4>
@@ -355,7 +366,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2609.33030" target="_blank">
-            <img src="images/pub_thumbs/What Must a World Model Distinguish for Planning.png" alt="World Model Planning thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/world-model.webp">
+              <img src="images/pub_thumbs/What Must a World Model Distinguish for Planning.png" alt="World Model Planning thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">What Must a World Model Distinguish for Planning?</h4>
@@ -371,7 +385,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2605.05630" target="_blank">
-            <img src="images/pub_thumbs/One Turn Too Late Response-Aware Defense Against Hidden Malicious Intent in Multi-Turn Dialogue.png" alt="One Turn Too Late thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/turngate.webp">
+              <img src="images/pub_thumbs/One Turn Too Late Response-Aware Defense Against Hidden Malicious Intent in Multi-Turn Dialogue.png" alt="One Turn Too Late thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">One Turn Too Late: Response-Aware Defense Against Hidden Malicious Intent in Multi-Turn Dialogue</h4>
@@ -389,7 +406,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="#" target="_blank">
-            <img src="images/pub_thumbs/Guarding Multiple Secrets Enhanced Summary Statistic Privacy for Data Sharing.png" alt="Guarding Multiple Secrets thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/guarding-secrets.webp">
+              <img src="images/pub_thumbs/Guarding Multiple Secrets Enhanced Summary Statistic Privacy for Data Sharing.png" alt="Guarding Multiple Secrets thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">Guarding Multiple Secrets: Enhanced Summary Statistic Privacy for Data Sharing</h4>
@@ -404,7 +424,10 @@
 
         <div class="pub-item" id="sead">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2609.34518" target="_blank">
-            <img src="images/pub_thumbs/SEAD A State-Based Perspective on Attack and Defense in Tool-Using Agents.png" alt="SEAD paper (PDF)" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/sead.webp">
+              <img src="images/pub_thumbs/SEAD A State-Based Perspective on Attack and Defense in Tool-Using Agents.png" alt="SEAD paper (PDF)" width="320" height="180" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">SEAD: A State-Based Perspective on Attack and Defense in Tool-Using Agents</h4>
@@ -422,7 +445,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2601.16905" target="_blank">
-            <img src="images/pub_thumbs/GRIP Algorithm-Agnostic Machine Unlearning for Mixture-of-Experts via Geometric Router Constraints.png" alt="GRIP thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/grip.webp">
+              <img src="images/pub_thumbs/GRIP Algorithm-Agnostic Machine Unlearning for Mixture-of-Experts via Geometric Router Constraints.png" alt="GRIP thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">GRIP: Algorithm-Agnostic Machine Unlearning for Mixture-of-Experts via Geometric Router Constraints</h4>
@@ -439,7 +465,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2512.01353" target="_blank">
-            <img src="images/pub_thumbs/The Trojan Knowledge Bypassing Commercial LLM Guardrails via Harmless Prompt Weaving and Adaptive Tree Search.png" alt="The Trojan Knowledge thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/cka-agent.webp">
+              <img src="images/pub_thumbs/The Trojan Knowledge Bypassing Commercial LLM Guardrails via Harmless Prompt Weaving and Adaptive Tree Search.png" alt="The Trojan Knowledge thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">The Trojan Knowledge: Bypassing Commercial LLM Guardrails via Harmless Prompt Weaving and Adaptive Tree Search</h4>
@@ -457,7 +486,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2602.10965" target="_blank">
-            <img src="images/pub_thumbs/MoEEdit- Efficient and Routing-Stable Knowledge Editing for Mixture-of-Experts LLMs.png" alt="MoEEdit thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/moeedit.webp">
+              <img src="images/pub_thumbs/MoEEdit- Efficient and Routing-Stable Knowledge Editing for Mixture-of-Experts LLMs.png" alt="MoEEdit thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">MoEEdit: Efficient and Routing-Stable Knowledge Editing for Mixture-of-Experts LLMs</h4>
@@ -471,7 +503,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2506.05735" target="_blank">
-            <img src="images/pub_thumbs/Do LLMs Really Forget Evaluating Unlearning with Knowledge Correlation and Confidence Awareness.png" alt="Do LLMs Really Forget thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/forget.webp">
+              <img src="images/pub_thumbs/Do LLMs Really Forget Evaluating Unlearning with Knowledge Correlation and Confidence Awareness.png" alt="Do LLMs Really Forget thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">Do LLMs Really Forget? Evaluating Unlearning with Knowledge Correlation and Confidence Awareness</h4>
@@ -488,7 +523,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2506.08347" target="_blank">
-            <img src="images/pub_thumbs/Differentially Private Relational Learning with Entity-level Privacy Guarantees.png" alt="Differentially Private Relational Learning thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/relational-privacy.webp">
+              <img src="images/pub_thumbs/Differentially Private Relational Learning with Entity-level Privacy Guarantees.png" alt="Differentially Private Relational Learning thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">Differentially Private Relational Learning with Entity-level Privacy Guarantees</h4>
@@ -502,7 +540,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2412.08559" target="_blank">
-            <img src="images/pub_thumbs/Underestimated Privacy Risks for Minority Populations in Large Language Model Unlearning.png" alt="Underestimated Privacy Risks thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/minority-privacy.webp">
+              <img src="images/pub_thumbs/Underestimated Privacy Risks for Minority Populations in Large Language Model Unlearning.png" alt="Underestimated Privacy Risks thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">Underestimated Privacy Risks for Minority Populations in Large Language Model Unlearning</h4>
@@ -519,7 +560,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2502.11836" target="_blank">
-            <img src="images/pub_thumbs/Generalization Principles for Inference over Text-Attributed Graphs with Large Language Models.png" alt="Generalization Principles thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/graph-generalization.webp">
+              <img src="images/pub_thumbs/Generalization Principles for Inference over Text-Attributed Graphs with Large Language Models.png" alt="Generalization Principles thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">Generalization Principles for Inference over Text-Attributed Graphs with Large Language Models</h4>
@@ -536,7 +580,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2410.08299" target="_blank">
-            <img src="images/pub_thumbs/Privately Learning from Graphs with Applications in Fine-tuning Large Language Models.png" alt="Privately Learning from Graphs thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/private-finetuning.webp">
+              <img src="images/pub_thumbs/Privately Learning from Graphs with Applications in Fine-tuning Large Language Models.png" alt="Privately Learning from Graphs thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">Privately Learning from Graphs with Applications in Fine-tuning Large Language Models</h4>
@@ -550,7 +597,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2509.16475" target="_blank">
-            <img src="images/pub_thumbs/Towards Universal Debiasing for Language Models-based Tabular Data Generation.png" alt="Universal Debiasing thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/debiasing.webp">
+              <img src="images/pub_thumbs/Towards Universal Debiasing for Language Models-based Tabular Data Generation.png" alt="Universal Debiasing thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">Towards Universal Debiasing for Language Models-based Tabular Data Generation</h4>
@@ -564,7 +614,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2407.00077" target="_blank">
-            <img src="images/pub_thumbs/Differentially Private Graph Diffusion with Applications in Personalized PageRanks.png" alt="DP Graph Diffusion thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/graph-diffusion.webp">
+              <img src="images/pub_thumbs/Differentially Private Graph Diffusion with Applications in Personalized PageRanks.png" alt="DP Graph Diffusion thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">Differentially Private Graph Diffusion with Applications in Personalized PageRanks</h4>
@@ -581,7 +634,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2310.15524" target="_blank">
-            <img src="images/pub_thumbs/On the Inherent Privacy Properties of Discrete Denoising Diffusion Models.png" alt="Discrete Denoising Diffusion thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/discrete-diffusion.webp">
+              <img src="images/pub_thumbs/On the Inherent Privacy Properties of Discrete Denoising Diffusion Models.png" alt="Discrete Denoising Diffusion thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">On the Inherent Privacy Properties of Discrete Denoising Diffusion Models</h4>
@@ -595,7 +651,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2312.16784" target="_blank">
-            <img src="images/pub_thumbs/Learning Scalable Structural Link Representations with Bloom Signatures.png" alt="Bloom Signatures thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/bloom.webp">
+              <img src="images/pub_thumbs/Learning Scalable Structural Link Representations with Bloom Signatures.png" alt="Bloom Signatures thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">Learning Scalable Structural Link Representations with Bloom Signatures</h4>
@@ -609,7 +668,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://ieeexplore.ieee.org/document/10645289" target="_blank">
-            <img src="images/pub_thumbs/SLA2P- Self-supervised Anomaly Detection with Adversarial Perturbation.png" alt="SLA2P thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/sla2p.webp">
+              <img src="images/pub_thumbs/SLA2P- Self-supervised Anomaly Detection with Adversarial Perturbation.png" alt="SLA2P thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">SLA<sup>2</sup>P: Self-supervised Anomaly Detection with Adversarial Perturbation</h4>
@@ -623,7 +685,10 @@
 
         <div class="pub-item">
           <a class="pub-thumb" href="https://arxiv.org/pdf/2207.11311" target="_blank">
-            <img src="images/pub_thumbs/Understanding Non-linearity in Graph Neural Networks from the Bayesian-Inference Perspective.png" alt="Non-linearity in GNNs thumbnail" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="images/pub_thumbs/small/gnn.webp">
+              <img src="images/pub_thumbs/Understanding Non-linearity in Graph Neural Networks from the Bayesian-Inference Perspective.png" alt="Non-linearity in GNNs thumbnail" width="320" height="240" decoding="async">
+            </picture>
           </a>
           <div class="pub-body">
             <h4 class="pub-title">Understanding Non-linearity in Graph Neural Networks from the Bayesian-Inference Perspective</h4>

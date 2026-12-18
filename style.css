@@ -1215,6 +1215,14 @@ body::after {
   display: block;
 }
 
+/* Leave the conference heading visible when following the link from News. */
+#sead { scroll-margin-top: 3.25rem; }
+[data-style="pixel"] #sead { scroll-margin-top: 6rem; }
+
+/* Show panel (a) of Figure 1, the full SEAD loop on the left. */
+#sead .pub-thumb { aspect-ratio: 16 / 9; }
+#sead .pub-thumb img { object-position: left center; }
+
 .pub-item:hover .pub-thumb {
   border-color: var(--accent-border);
   box-shadow: 0 14px 26px rgba(16, 32, 51, 0.1);
